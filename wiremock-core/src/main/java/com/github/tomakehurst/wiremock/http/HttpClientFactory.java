@@ -25,9 +25,9 @@ import com.github.tomakehurst.wiremock.common.NetworkAddressRules;
 import com.github.tomakehurst.wiremock.common.ProxySettings;
 import com.github.tomakehurst.wiremock.common.ssl.KeyStoreSettings;
 import com.github.tomakehurst.wiremock.core.Version;
+import com.github.tomakehurst.wiremock.http.client.ApacheHttpClientFactory;
 import com.github.tomakehurst.wiremock.http.ssl.*;
 import java.security.*;
-import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
 import javax.net.ssl.SSLContext;
@@ -214,20 +214,10 @@ public class HttpClientFactory {
   }
 
   public static CloseableHttpClient createClient(int timeoutMilliseconds) {
-    return createClient(
-        DEFAULT_MAX_CONNECTIONS,
-        timeoutMilliseconds,
-        NO_PROXY,
-        NO_STORE,
-        true,
-        Collections.emptyList(),
-        true,
-        NetworkAddressRules.ALLOW_ALL,
-        false,
-        null);
+    return ApacheHttpClientFactory.createClient(timeoutMilliseconds);
   }
 
   public static CloseableHttpClient createClient() {
-    return createClient(DEFAULT_TIMEOUT);
+    return ApacheHttpClientFactory.createClient();
   }
 }
