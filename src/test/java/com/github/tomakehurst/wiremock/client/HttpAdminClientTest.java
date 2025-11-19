@@ -50,7 +50,7 @@ class HttpAdminClientTest {
 
   @Test
   void returnsOptionsWhenCallingGetOptions() {
-    var client = buildHttpAdminClient("localhost", 8080, "");
+    var client = buildHttpAdminClient(8080, "");
     assertThat(client.getOptions().portNumber()).isEqualTo(8080);
     assertThat(client.getOptions().bindAddress()).isEqualTo("localhost");
   }
@@ -63,7 +63,7 @@ class HttpAdminClientTest {
         post(urlPathEqualTo(ADMIN_TEST_PREFIX + "/__admin/mappings/reset"))
             .withHeader(HttpHeaders.CONTENT_LENGTH, equalTo("0"))
             .willReturn(ok()));
-    var client = buildHttpAdminClient("localhost", server, ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient(server);
 
     client.resetToDefaultMappings();
   }
@@ -76,7 +76,7 @@ class HttpAdminClientTest {
         post(urlPathEqualTo(ADMIN_TEST_PREFIX + "/__admin/reset"))
             .withHeader(HttpHeaders.CONTENT_LENGTH, equalTo("0"))
             .willReturn(ok()));
-    var client = buildHttpAdminClient("localhost", server, ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient(server);
 
     client.resetAll();
   }
@@ -133,7 +133,7 @@ class HttpAdminClientTest {
         get(urlPathEqualTo(ADMIN_TEST_PREFIX + "/__admin/scenarios"))
             .withHeader(HttpHeaders.CONTENT_LENGTH, absent())
             .willReturn(jsonResponse(expectedResponse, HttpStatus.SC_OK)));
-    var client = buildHttpAdminClient("localhost", server, ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient(server);
 
     assertThat(client.getAllScenarios()).usingRecursiveComparison().isEqualTo(expectedResponse);
   }
@@ -142,7 +142,7 @@ class HttpAdminClientTest {
   void reuseConnections() throws InterruptedException, IOException {
     var server = new SingleConnectionServer();
     server.start();
-    var client = buildHttpAdminClient("localhost", server.getPort(), ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient(server.getPort(), ADMIN_TEST_PREFIX);
 
     client.resetAll();
     client.resetAll();
@@ -154,7 +154,7 @@ class HttpAdminClientTest {
     var nonWireMockServer = HttpServer.create(new InetSocketAddress(0), 0);
     nonWireMockServer.start();
     var serverPort = nonWireMockServer.getAddress().getPort();
-    var client = buildHttpAdminClient("localhost", serverPort, ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient(serverPort, ADMIN_TEST_PREFIX);
     var mapping = post(urlPathMatching("/test")).willReturn(ok()).build();
     var thrown = assertThrows(InvalidInputException.class, () -> client.addStubMapping(mapping));
     assertThat(thrown.getErrors().getErrors()).hasSize(1);
@@ -195,13 +195,18 @@ class HttpAdminClientTest {
                         new Errors.Error(null, new Errors.Error.Source(null), "Conflict", null)))));
   }
 
-  private static HttpAdminClient buildHttpAdminClient(
-      String host, WireMockServer server, String urlPathPrefix) {
-    return buildHttpAdminClient(host, server.port(), urlPathPrefix);
+  private static HttpAdminClient buildHttpAdminClient(WireMockServer server) {
+    return buildHttpAdminClient(server.port(), ADMIN_TEST_PREFIX);
   }
 
-  private static HttpAdminClient buildHttpAdminClient(String host, int port, String urlPathPrefix) {
+  private static HttpAdminClient buildHttpAdminClient(int port, String urlPathPrefix) {
     return new HttpAdminClient(
-        "http", host, port, urlPathPrefix, null, null, 0, noClientAuthenticator());
+        "http",
+        "localhost",
+        port,
+        urlPathPrefix,
+        null,
+        noClientAuthenticator(),
+        WireMockBuilder.createClient());
   }
 }

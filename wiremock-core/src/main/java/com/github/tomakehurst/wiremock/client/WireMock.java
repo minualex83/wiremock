@@ -92,7 +92,13 @@ public class WireMock {
   public WireMock(int port) {
     this(
         new HttpAdminClient(
-            "http", DEFAULT_HOST, port, "", null, null, 0, noClientAuthenticator()));
+            "http",
+            DEFAULT_HOST,
+            port,
+            "",
+            null,
+            noClientAuthenticator(),
+            WireMockBuilder.createClient()));
   }
 
   public static StubMapping givenThat(MappingBuilder mappingBuilder) {

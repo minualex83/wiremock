@@ -16,7 +16,6 @@
 package com.github.tomakehurst.wiremock.client;
 
 import static com.github.tomakehurst.wiremock.common.Exceptions.throwUnchecked;
-import static com.github.tomakehurst.wiremock.common.Strings.isNotBlank;
 import static com.github.tomakehurst.wiremock.http.RequestMethod.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Objects.requireNonNull;
@@ -34,7 +33,6 @@ import com.github.tomakehurst.wiremock.core.Options;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import com.github.tomakehurst.wiremock.global.GlobalSettings;
 import com.github.tomakehurst.wiremock.http.*;
-import com.github.tomakehurst.wiremock.http.client.ApacheBackedHttpClient;
 import com.github.tomakehurst.wiremock.http.client.HttpClient;
 import com.github.tomakehurst.wiremock.matching.RequestPattern;
 import com.github.tomakehurst.wiremock.matching.StringValuePattern;
@@ -51,7 +49,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 
 public class HttpAdminClient implements Admin {
 
@@ -68,32 +65,6 @@ public class HttpAdminClient implements Admin {
   private final AdminRoutes adminRoutes;
 
   private final HttpClient httpClient;
-
-  public HttpAdminClient(
-      String scheme,
-      String host,
-      int port,
-      String urlPathPrefix,
-      String hostHeader,
-      String proxyHost,
-      int proxyPort,
-      ClientAuthenticator authenticator) {
-    this(
-        scheme,
-        host,
-        port,
-        urlPathPrefix,
-        hostHeader,
-        authenticator,
-        createClient(createProxySettings(proxyHost, proxyPort)));
-  }
-
-  private static HttpClient createClient(ProxySettings proxySettings) {
-    final CloseableHttpClient apacheClient =
-        com.github.tomakehurst.wiremock.http.HttpClientFactory.createClient(proxySettings);
-
-    return new ApacheBackedHttpClient(apacheClient, false);
-  }
 
   public HttpAdminClient(
       String scheme,
@@ -425,13 +396,6 @@ public class HttpAdminClient implements Admin {
 
   public int port() {
     return port;
-  }
-
-  private static ProxySettings createProxySettings(String proxyHost, int proxyPort) {
-    if (isNotBlank(proxyHost)) {
-      return new ProxySettings(proxyHost, proxyPort);
-    }
-    return ProxySettings.NO_PROXY;
   }
 
   private String postJsonAssertOkAndReturnBody(String url, String json) {
