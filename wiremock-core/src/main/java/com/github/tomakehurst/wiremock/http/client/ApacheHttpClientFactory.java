@@ -51,12 +51,12 @@ public class ApacheHttpClientFactory implements HttpClientFactory {
   }
 
   public static CloseableHttpClient createClient() {
-    return createClient(com.github.tomakehurst.wiremock.http.HttpClientFactory.DEFAULT_TIMEOUT);
+    return createClient(HttpClientFactory.DEFAULT_TIMEOUT);
   }
 
   public static CloseableHttpClient createClient(int timeoutMilliseconds) {
     return createClient(
-        com.github.tomakehurst.wiremock.http.HttpClientFactory.DEFAULT_MAX_CONNECTIONS,
+        HttpClientFactory.DEFAULT_MAX_CONNECTIONS,
         timeoutMilliseconds,
         NO_PROXY,
         NO_STORE,

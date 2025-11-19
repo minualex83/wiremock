@@ -50,9 +50,6 @@ import org.apache.hc.core5.util.Timeout;
 
 public class HttpClientFactory {
 
-  public static final int DEFAULT_MAX_CONNECTIONS = 50;
-  public static final int DEFAULT_TIMEOUT = 30000;
-
   public static CloseableHttpClient createClient(
       int maxConnections,
       int timeoutMilliseconds,
