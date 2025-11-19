@@ -37,7 +37,6 @@ import com.github.tomakehurst.wiremock.recording.RecordSpec;
 import com.github.tomakehurst.wiremock.recording.RecordSpecBuilder;
 import com.github.tomakehurst.wiremock.recording.RecordingStatusResult;
 import com.github.tomakehurst.wiremock.recording.SnapshotRecordResult;
-import com.github.tomakehurst.wiremock.security.ClientAuthenticator;
 import com.github.tomakehurst.wiremock.standalone.RemoteMappingsLoader;
 import com.github.tomakehurst.wiremock.store.InMemorySettingsStore;
 import com.github.tomakehurst.wiremock.store.SettingsStore;
@@ -91,20 +90,6 @@ public class WireMock {
 
   public WireMock(int port) {
     this(new HttpAdminClient(DEFAULT_HOST, port));
-  }
-
-  WireMock(
-      String scheme,
-      String host,
-      int port,
-      String urlPathPrefix,
-      String hostHeader,
-      String proxyHost,
-      int proxyPort,
-      ClientAuthenticator authenticator) {
-    this(
-        new HttpAdminClient(
-            scheme, host, port, urlPathPrefix, hostHeader, proxyHost, proxyPort, authenticator));
   }
 
   public static StubMapping givenThat(MappingBuilder mappingBuilder) {

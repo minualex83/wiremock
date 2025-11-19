@@ -87,6 +87,7 @@ public class WireMockBuilder {
 
   public WireMock build() {
     return new WireMock(
-        scheme, host, port, urlPathPrefix, hostHeader, proxyHost, proxyPort, authenticator);
+        new HttpAdminClient(
+            scheme, host, port, urlPathPrefix, hostHeader, proxyHost, proxyPort, authenticator));
   }
 }
