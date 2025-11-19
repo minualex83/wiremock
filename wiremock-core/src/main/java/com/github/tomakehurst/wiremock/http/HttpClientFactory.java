@@ -249,17 +249,6 @@ public class HttpClientFactory {
     return createClient(DEFAULT_MAX_CONNECTIONS, timeoutMilliseconds);
   }
 
-  public static CloseableHttpClient createClient(ProxySettings proxySettings) {
-    return createClient(
-        DEFAULT_MAX_CONNECTIONS,
-        DEFAULT_TIMEOUT,
-        proxySettings,
-        NO_STORE,
-        true,
-        NetworkAddressRules.ALLOW_ALL,
-        false);
-  }
-
   public static CloseableHttpClient createClient() {
     return createClient(DEFAULT_TIMEOUT);
   }
