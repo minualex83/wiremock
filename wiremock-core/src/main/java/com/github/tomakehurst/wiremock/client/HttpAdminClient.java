@@ -18,7 +18,6 @@ package com.github.tomakehurst.wiremock.client;
 import static com.github.tomakehurst.wiremock.common.Exceptions.throwUnchecked;
 import static com.github.tomakehurst.wiremock.common.Strings.isNotBlank;
 import static com.github.tomakehurst.wiremock.http.RequestMethod.*;
-import static com.github.tomakehurst.wiremock.security.NoClientAuthenticator.noClientAuthenticator;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Objects.requireNonNull;
 import static org.apache.hc.core5.http.HttpHeaders.CONTENT_TYPE;
@@ -69,10 +68,6 @@ public class HttpAdminClient implements Admin {
   private final AdminRoutes adminRoutes;
 
   private final HttpClient httpClient;
-
-  public HttpAdminClient(String host, int port, String urlPathPrefix) {
-    this("http", host, port, urlPathPrefix, null, null, 0, noClientAuthenticator());
-  }
 
   public HttpAdminClient(
       String scheme,

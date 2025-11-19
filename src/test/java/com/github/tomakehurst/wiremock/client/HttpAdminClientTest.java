@@ -17,6 +17,7 @@ package com.github.tomakehurst.wiremock.client;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
+import static com.github.tomakehurst.wiremock.security.NoClientAuthenticator.noClientAuthenticator;
 import static org.apache.hc.core5.http.HttpHeaders.HOST;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -49,7 +50,7 @@ class HttpAdminClientTest {
 
   @Test
   void returnsOptionsWhenCallingGetOptions() {
-    var client = new HttpAdminClient("localhost", 8080, "");
+    var client = buildHttpAdminClient("localhost", 8080, "");
     assertThat(client.getOptions().portNumber()).isEqualTo(8080);
     assertThat(client.getOptions().bindAddress()).isEqualTo("localhost");
   }
@@ -141,7 +142,7 @@ class HttpAdminClientTest {
   void reuseConnections() throws InterruptedException, IOException {
     var server = new SingleConnectionServer();
     server.start();
-    var client = new HttpAdminClient("localhost", server.getPort(), ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient("localhost", server.getPort(), ADMIN_TEST_PREFIX);
 
     client.resetAll();
     client.resetAll();
@@ -153,7 +154,7 @@ class HttpAdminClientTest {
     var nonWireMockServer = HttpServer.create(new InetSocketAddress(0), 0);
     nonWireMockServer.start();
     var serverPort = nonWireMockServer.getAddress().getPort();
-    var client = new HttpAdminClient("localhost", serverPort, ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient("localhost", serverPort, ADMIN_TEST_PREFIX);
     var mapping = post(urlPathMatching("/test")).willReturn(ok()).build();
     var thrown = assertThrows(InvalidInputException.class, () -> client.addStubMapping(mapping));
     assertThat(thrown.getErrors().getErrors()).hasSize(1);
@@ -196,6 +197,11 @@ class HttpAdminClientTest {
 
   private static HttpAdminClient buildHttpAdminClient(
       String host, WireMockServer server, String urlPathPrefix) {
-    return new HttpAdminClient(host, server.port(), urlPathPrefix);
+    return buildHttpAdminClient(host, server.port(), urlPathPrefix);
+  }
+
+  private static HttpAdminClient buildHttpAdminClient(String host, int port, String urlPathPrefix) {
+    return new HttpAdminClient(
+        "http", host, port, urlPathPrefix, null, null, 0, noClientAuthenticator());
   }
 }
