@@ -70,20 +70,8 @@ public class HttpAdminClient implements Admin {
 
   private final HttpClient httpClient;
 
-  public HttpAdminClient(String scheme, String host, int port) {
-    this(scheme, host, port, "");
-  }
-
-  public HttpAdminClient(String scheme, String host) {
-    this(scheme, host, NO_PORT_DEFINED, "");
-  }
-
   public HttpAdminClient(String host, int port, String urlPathPrefix) {
-    this("http", host, port, urlPathPrefix);
-  }
-
-  public HttpAdminClient(String scheme, String host, int port, String urlPathPrefix) {
-    this(scheme, host, port, urlPathPrefix, null, null, 0, noClientAuthenticator());
+    this("http", host, port, urlPathPrefix, null, null, 0, noClientAuthenticator());
   }
 
   public HttpAdminClient(
@@ -129,10 +117,6 @@ public class HttpAdminClient implements Admin {
     this.httpClient = httpClient;
 
     adminRoutes = AdminRoutes.forClient();
-  }
-
-  public HttpAdminClient(String host, int port) {
-    this(host, port, "");
   }
 
   @Override

@@ -89,7 +89,7 @@ public class WireMock {
   }
 
   public WireMock(int port) {
-    this(new HttpAdminClient(DEFAULT_HOST, port));
+    this(new HttpAdminClient(DEFAULT_HOST, port, ""));
   }
 
   public static StubMapping givenThat(MappingBuilder mappingBuilder) {

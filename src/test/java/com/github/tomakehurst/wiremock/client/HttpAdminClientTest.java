@@ -49,7 +49,7 @@ class HttpAdminClientTest {
 
   @Test
   void returnsOptionsWhenCallingGetOptions() {
-    var client = new HttpAdminClient("localhost", 8080);
+    var client = new HttpAdminClient("localhost", 8080, "");
     assertThat(client.getOptions().portNumber()).isEqualTo(8080);
     assertThat(client.getOptions().bindAddress()).isEqualTo("localhost");
   }
@@ -62,7 +62,7 @@ class HttpAdminClientTest {
         post(urlPathEqualTo(ADMIN_TEST_PREFIX + "/__admin/mappings/reset"))
             .withHeader(HttpHeaders.CONTENT_LENGTH, equalTo("0"))
             .willReturn(ok()));
-    var client = new HttpAdminClient("localhost", server.port(), ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient("localhost", server, ADMIN_TEST_PREFIX);
 
     client.resetToDefaultMappings();
   }
@@ -75,7 +75,7 @@ class HttpAdminClientTest {
         post(urlPathEqualTo(ADMIN_TEST_PREFIX + "/__admin/reset"))
             .withHeader(HttpHeaders.CONTENT_LENGTH, equalTo("0"))
             .willReturn(ok()));
-    var client = new HttpAdminClient("localhost", server.port(), ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient("localhost", server, ADMIN_TEST_PREFIX);
 
     client.resetAll();
   }
@@ -132,7 +132,7 @@ class HttpAdminClientTest {
         get(urlPathEqualTo(ADMIN_TEST_PREFIX + "/__admin/scenarios"))
             .withHeader(HttpHeaders.CONTENT_LENGTH, absent())
             .willReturn(jsonResponse(expectedResponse, HttpStatus.SC_OK)));
-    var client = new HttpAdminClient("localhost", server.port(), ADMIN_TEST_PREFIX);
+    var client = buildHttpAdminClient("localhost", server, ADMIN_TEST_PREFIX);
 
     assertThat(client.getAllScenarios()).usingRecursiveComparison().isEqualTo(expectedResponse);
   }
@@ -192,5 +192,10 @@ class HttpAdminClientTest {
                 new Errors(
                     List.of(
                         new Errors.Error(null, new Errors.Error.Source(null), "Conflict", null)))));
+  }
+
+  private static HttpAdminClient buildHttpAdminClient(
+      String host, WireMockServer server, String urlPathPrefix) {
+    return new HttpAdminClient(host, server.port(), urlPathPrefix);
   }
 }
