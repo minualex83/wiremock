@@ -79,7 +79,7 @@ public class ApacheHttpClientFactory implements HttpClientFactory {
       NetworkAddressRules networkAddressRules,
       boolean disableConnectionReuse,
       String userAgent) {
-    return com.github.tomakehurst.wiremock.http.HttpClientFactory.createClient(
+    return StaticApacheHttpClientFactory.createClient(
         maxConnections,
         timeoutMilliseconds,
         proxySettings,
