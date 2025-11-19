@@ -188,28 +188,6 @@ public class HttpClientFactory {
         null);
   }
 
-  public static CloseableHttpClient createClient(
-      int maxConnections,
-      int timeoutMilliseconds,
-      ProxySettings proxySettings,
-      KeyStoreSettings trustStoreSettings,
-      boolean useSystemProperties,
-      NetworkAddressRules networkAddressRules,
-      boolean disableConnectionReuse,
-      String userAgent) {
-    return createClient(
-        maxConnections,
-        timeoutMilliseconds,
-        proxySettings,
-        trustStoreSettings,
-        true,
-        Collections.emptyList(),
-        useSystemProperties,
-        networkAddressRules,
-        disableConnectionReuse,
-        userAgent);
-  }
-
   private static SSLContext buildSSLContextWithTrustStore(
       KeyStoreSettings trustStoreSettings,
       boolean trustSelfSignedCertificates,
