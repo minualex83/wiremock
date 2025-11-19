@@ -216,8 +216,4 @@ public class HttpClientFactory {
   public static CloseableHttpClient createClient(int timeoutMilliseconds) {
     return ApacheHttpClientFactory.createClient(timeoutMilliseconds);
   }
-
-  public static CloseableHttpClient createClient() {
-    return ApacheHttpClientFactory.createClient();
-  }
 }
